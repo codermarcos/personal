@@ -23,7 +23,6 @@ const common = {
 		ext: "jpg",
 	},
 	name: "Marcos Gonçalves De Carvalho",
-	nick: "codermarcos",
 	site: "http://codermarcos.zone/",
 };
 

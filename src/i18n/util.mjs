@@ -6,7 +6,8 @@ function calculateDays(startDate, endDate) {
 	const start = new Date(...startDate);
 	const diff = Math.abs(end.getTime() - start.getTime());
 
-	const days = Math.ceil(diff / ONE_DAY_IN_MILIS);
+	// Daylight saving time adds or removes an hour, so it can't be rounded up
+	const days = Math.round(diff / ONE_DAY_IN_MILIS);
 
 	return days;
 }

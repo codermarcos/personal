@@ -1033,7 +1033,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "PDV ",
+					name: "PDV",
 					description:
 						"Um aplicação web que atuava como ponto de vendas do sistema ERPClass.",
 				},
