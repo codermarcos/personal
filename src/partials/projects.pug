@@ -5,7 +5,7 @@ ol(class=styles.projectsList, aria-label=args.projects)
 				summary
 					- const { month, year } = project.date;
 					b #{project.summary.name}
-					time(datetime=`${year}-${month}`) #{args.monthsOfYear[month - 1]} #{year}
+					time(datetime=util.toIsoMonth(year, month)) #{args.monthsOfYear[month - 1]} #{year}
 				p #{project.summary.description}
 			dl(class=styles.projectCategories)
 				- const tagTypes = Object.keys(project.tags)

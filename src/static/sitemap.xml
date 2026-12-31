@@ -4,8 +4,15 @@
 	xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 	<url>
 		<loc>https://mr.codermarcos.zone/</loc>
-		<changefreq>monthly</changefreq>
-		<priority>1.0</priority>
+		<image:image>
+			<image:loc>https://mr.codermarcos.zone/images/profile.jpg</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>https://mr.codermarcos.zone/images/profile.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://mr.codermarcos.zone/en/</loc>
 		<image:image>
 			<image:loc>https://mr.codermarcos.zone/images/profile.jpg</image:loc>
 		</image:image>

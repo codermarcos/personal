@@ -3,7 +3,7 @@ import { afterEach, describe, it } from 'node:test';
 
 import util from '../../src/i18n/util.mjs';
 
-const { calculateDays, pieChart } = util;
+const { calculateDays, getCurrentCompany, getExpertise, pieChart, toIsoMonth } = util;
 
 describe('calculateDays', () => {
 	const timezone = process.env.TZ;
@@ -35,6 +35,34 @@ describe('calculateDays', () => {
 			process.env.TZ = tz;
 			assert.equal(calculateDays([2017, 10], [2018, 5]), 212);
 		});
+});
+
+describe('toIsoMonth', () => {
+	it('writes the month with two digits', () => {
+		assert.equal(toIsoMonth(2025, 2), '2025-02');
+		assert.equal(toIsoMonth(2025, 11), '2025-11');
+	});
+});
+
+describe('getCurrentCompany', () => {
+	const past = { company: 'Past', roles: new Map([['Developer', [[2020, 1], [2021, 1]]]]) };
+	const current = { company: 'Current', roles: new Map([['Lead', [[2022, 1]]], ['Developer', [[2021, 1], [2022, 1]]]]) };
+
+	it('finds the job without an end', () => {
+		assert.equal(getCurrentCompany([past, current]), 'Current');
+	});
+
+	it('returns nothing when every job ended', () => {
+		assert.equal(getCurrentCompany([past]), undefined);
+	});
+});
+
+describe('getExpertise', () => {
+	it('returns the words in bold without the job', () => {
+		const aboutMe = 'A <strong>developer</strong> of <strong>AWS, Rust,</strong> and <strong>Vue</strong>.';
+
+		assert.deepEqual(getExpertise({ aboutMe, job: 'Developer' }), ['AWS', 'Rust', 'Vue']);
+	});
 });
 
 describe('pieChart.getCoordinatesForPercent', () => {

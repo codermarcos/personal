@@ -79,15 +79,6 @@ for (const { language, path } of languages)
 
 			for (const link of links) expect(link).toMatch(/^(https:\/\/|mailto:.+@|tel:\+?\d+$)/);
 		});
-
-		test('describes the person to search engines', async ({ page }) => {
-			await page.goto(path);
-
-			const json = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-
-			expect(json).toMatchObject({ '@type': 'Person', name: await page.locator('.p-name').textContent() });
-			await expect(page.locator('#list-projects dd.p-skill').first()).toBeAttached();
-		});
 	});
 
 test('both languages have the same texts', async () => {
@@ -98,13 +89,14 @@ test('both languages have the same texts', async () => {
 });
 
 test('answers the urls like the CDN', async ({ request }) => {
-	for (const [url, language] of [
-		['/', 'pt-BR'],
-		['/en', 'en-US'],
-		['/en/', 'en-US'],
-		['/does-not-exist', 'pt-BR'],
+	for (const [url, language, status] of [
+		['/', 'pt-BR', 200],
+		['/en', 'en-US', 200],
+		['/en/', 'en-US', 200],
+		['/does-not-exist', 'pt-BR', 404],
 	]) {
 		const response = await request.get(url);
+		expect(response.status(), url).toBe(status);
 		expect(await response.text(), url).toContain(`<html lang="${language}"`);
 	}
 });

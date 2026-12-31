@@ -301,7 +301,35 @@ const fullWidth: StyleRule = {
 	gridColumn: '1 / -1',
 };
 
+// The titles are out of the flow, each section leaves the space of its own
+const sectionTitle: StyleRule = {
+	fontSize: em(size(6)),
+	left: 0,
+	position: 'absolute',
+	top: 0,
+};
+
+export const listTitle = style({
+	...sectionTitle,
+	fontWeight: 'normal',
+});
+
 // Skills
+
+export const skillsTitle = style({
+	...sectionTitle,
+	fontWeight: 600,
+	lineHeight: 'normal',
+	'@media': {
+		[desktop]: {
+			top: '50%',
+			transform: 'translateY(-50%)',
+		},
+		[mobile]: {
+			fontSize: em(size(5)),
+		},
+	},
+});
 
 // Used by the inline style of the graph
 export const contentSkillsGraphSize = em(size(85));
@@ -329,23 +357,6 @@ export const skillsZone = style({
 	fontWeight: 600,
 	justifyContent: 'space-between',
 	lineHeight: 'normal',
-	'::before': {
-		content: 'attr(aria-label)',
-		fontSize: em(size(6)),
-		left: 0,
-		position: 'absolute',
-		top: '50%',
-		transform: 'translateY(-50%)',
-	},
-	'@media': {
-		[mobile]: {
-			'::before': {
-				fontSize: em(size(5)),
-				top: 0,
-				transform: 'none',
-			},
-		},
-	},
 });
 
 // Lists
@@ -378,13 +389,6 @@ const list: StyleRule = {
 	overflow: 'auto',
 	scrollSnapType: 'y mandatory',
 	width: '100%',
-	'::before': {
-		content: 'attr(aria-label)',
-		fontSize: em(size(6)),
-		left: 0,
-		position: 'absolute',
-		top: 0,
-	},
 	'@media': {
 		[print]: {
 			maxHeight: 'none',

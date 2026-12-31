@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: http://codermarcos.zone/sitemap.xml
+Sitemap: https://mr.codermarcos.zone/sitemap.xml

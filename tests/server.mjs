@@ -1,5 +1,5 @@
 // Serves dist like production does: the real CloudFront function rewrites the
-// url, a missing file answers with the home page and the texts are compressed.
+// url, a missing file answers 404 with the home page and the texts are compressed.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -20,8 +20,9 @@ const contentTypes = {
 	'.jpg': 'image/jpeg',
 	'.js': 'text/javascript',
 	'.json': 'application/json',
+	'.md': 'text/markdown; charset=utf-8',
 	'.png': 'image/png',
-	'.txt': 'text/plain',
+	'.txt': 'text/plain; charset=utf-8',
 	'.webp': 'image/webp',
 	'.xml': 'application/xml',
 };
@@ -32,19 +33,19 @@ async function findFile(url) {
 	const file = uri === '/' ? '/index.html' : normalize(uri);
 
 	try {
-		return { body: await readFile(join(dist, file)), file };
+		return { body: await readFile(join(dist, file)), file, status: 200 };
 	} catch {
-		return { body: await readFile(join(dist, 'index.html')), file: '/index.html' };
+		return { body: await readFile(join(dist, 'index.html')), file: '/index.html', status: 404 };
 	}
 }
 
 createServer(async ({ url, headers }, response) => {
-	const { body, file } = await findFile(url);
+	const { body, file, status } = await findFile(url);
 	const contentType = contentTypes[extname(file)] ?? 'application/octet-stream';
 	const isText = /^text|json|xml/.test(contentType);
 	const compress = isText && headers['accept-encoding']?.includes('br');
 
-	response.writeHead(200, {
+	response.writeHead(status, {
 		'content-type': contentType,
 		...(compress && { 'content-encoding': 'br' }),
 	});

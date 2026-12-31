@@ -1,26 +1,45 @@
+- const personId = `${args.site}#person`;
+- const company = util.getCurrentCompany(args.jobList);
+- const schools = args.academicList.filter(({ end }) => typeof end !== 'string').map(({ summary }) => summary.school);
 - const json = {
 -	"@context": "https://schema.org",
--	"@type": "Person",
--	"address": {
--		"@type": "PostalAddress",
--		"addressLocality": args.address.city,
--		"addressRegion": args.address.state,
--		"postalCode": args.address.cep,
--		"streetAddress": args.address.street
+-	"@type": "ProfilePage",
+-	"url": pageUrl,
+-	"name": args.title,
+-	"inLanguage": args.language,
+-	"mainEntity": {
+-		"@type": "Person",
+-		"@id": personId,
+-		"name": args.name,
+-		"alternateName": args.nick,
+-		"description": description,
+-		"jobTitle": args.job,
+-		"worksFor": company && { "@type": "Organization", "name": company },
+-		"alumniOf": [...new Set(schools)].map((name) => ({ "@type": "EducationalOrganization", "name": name })),
+-		"knowsAbout": util.getExpertise(args),
+-		"address": {
+-			"@type": "PostalAddress",
+-			"addressLocality": args.address.city,
+-			"addressRegion": args.address.state,
+-			"addressCountry": "BR"
+-		},
+-		"email": `mailto:${args.contacts_raw.email}`,
+-		"telephone": args.contacts_raw.phone,
+-		"image": `${args.site}${args.photo.file.slice(1)}.${args.photo.ext}`,
+-		"sameAs": [
+-			args.contacts.linkedin.href,
+-			args.contacts.github.href,
+-		],
+-		"url": args.site
 -	},
--	"sameAs": [
--		args.contacts.linkedin.href,
--		args.contacts.github.href,
--	],
--	"colleague": [],
--	"disambiguatingDescription": args.aboutMe,
--	"email": `mailto:${args.contacts_raw.email}`,
--	"image": `${args.photo.file}.${args.photo.ext}`,
--	"jobTitle": args.job,
--	"name": args.name,
--	"telephone": args.contacts_raw.phone,
--	"url": args.site
+-	"hasPart": args.articlesAndPostsList.map(({ date, link, title }) => ({
+-		"@type": "Article",
+-		"headline": title,
+-		"url": link,
+-		"datePublished": util.toIsoMonth(date.year, date.month),
+-		"author": { "@id": personId }
+-	}))
 - };
 
 script(type='application/ld+json').
-	!{JSON.stringify(json)}
+	!{JSON.stringify(json).replace(/</g, '\\u003c')}

@@ -29,6 +29,7 @@ html(lang=args.language)
 
 		main(class=styles.contentWrapper)
 			section(class=styles.contentSkills)
+				h2(class=styles.skillsTitle) #{args.skillZone}
 				include @partials/graph.pug
 				ol(class=styles.skillsZone, aria-label=args.skillZone)
 					li(class='p-skill') Frontend
@@ -36,12 +37,15 @@ html(lang=args.language)
 					li(class='p-skill') Backend
 
 			section(id='list-projects', class=styles.contentProjects)
+				h2(class=styles.listTitle) #{args.projects}
 				include @partials/projects.pug
 
 			section(id='list-experiences', class=styles.contentExperiences)
+				h2(class=styles.listTitle) #{args.experiences}
 				include @partials/experiences.pug
 
 			section(id='list-courses', class=styles.contentAcademic)
+				h2(class=styles.listTitle) #{args.academic}
 				include @partials/courses.pug
 
 			section(class=styles.contentArticles)
@@ -59,7 +63,7 @@ html(lang=args.language)
 										figcaption #{articleOrPost.title}
 									- const { month, year } = articleOrPost.date;
 									i #{articleOrPost.platform}
-									time(datetime=`${year}-${month}`)
+									time(datetime=util.toIsoMonth(year, month))
 										| #{args.monthsOfYear[month - 1]} #{year}
 		include @partials/json-ld.pug
 		script(src='./index.ts', defer)
