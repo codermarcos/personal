@@ -9,7 +9,7 @@ ol(class=styles.academicList, aria-label=args.academic)
 			- const { year, month } = start;
 			span #{args.from}
 				= ' '
-				time(datetime=`${year}-${month}`)
+				time(datetime=util.toIsoMonth(year, month))
 					| #{args.monthsOfYear[month - 1]} #{year}
 
 			span
@@ -17,7 +17,7 @@ ol(class=styles.academicList, aria-label=args.academic)
 					| #{args.to}
 					= ' '
 					- const { year, month } = end;
-					time(datetime=`${year}-${month}`)
+					time(datetime=util.toIsoMonth(year, month))
 						| #{args.monthsOfYear[month - 1]} #{year}
 				else
 					| #{end}

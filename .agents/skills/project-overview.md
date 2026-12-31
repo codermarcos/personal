@@ -25,6 +25,9 @@ Provide a quick mental model of the frontend and where code lives.
 - Static frontend built in typeScript using Node.js 24.x that is provided in a S3 bucket with Cloudfront.
 - Infrastructure is managed with Terraform.
 - The site has two languages: Portuguese in the root of `dist/` and English in `dist/en/`.
+- `npm run build` ends with `src/llms/build.mjs`, which writes `llms.txt` and an `index.html.md` for each language from the data in `src/i18n/`. They leave out the phone, the email and the street.
+- A missing file answers 404 with the home page.
+- Terraform needs the type of each file extension in `mime_type_mappings` (`iac/main.tf`).
 - The styles are built first, to `dist/styles.js` and `dist/styles.css`; the files in `src/i18n/` read both to give the pages their classes and inline CSS.
 
 ## Directory Map
@@ -34,6 +37,7 @@ Provide a quick mental model of the frontend and where code lives.
   - `index.ts` - Client behavior of the page (buttons, lists and print).
   - `i18n/` - Texts of the page in each language (`pt.mjs` and `en.mjs`) and shared data.
     - `content.mjs` - Projects, experiences, courses and articles, once for both languages. Only the translated texts have the keys `pt` and `en`.
+  - `llms/` - Generates the Markdown files for LLMs.
   - `partials/` - Shared Pug templates and SVG icon templates.
   - `static/` - Images, favicons and other files copied as they are.
   - `vanilla.css.ts` - Main CSS-in-JS file using Vanilla Extract.

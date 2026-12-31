@@ -32,14 +32,14 @@ ol(class=styles.experiencesList, aria-label=args.experiences)
 							span #{args.from}
 								= ' '
 								- const [year, month] = start;
-								time(datetime=`${year}-${month}`)
+								time(datetime=util.toIsoMonth(year, month))
 									| #{args.monthsOfYear[month - 1]} #{year}
 							span
 								if end
 									| #{args.to}
 									= ' '
 									- const [year, month] = end;
-									time(datetime=`${year}-${month}`)
+									time(datetime=util.toIsoMonth(year, month))
 										| #{args.monthsOfYear[month - 1]} #{year}
 								else
 									| #{end}

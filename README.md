@@ -68,6 +68,8 @@ Builds the app for production to the `dist` folder.
 npm run build
 ```
 
+It also writes, from the same content of the pages, the files that LLMs read: [`llms.txt`](https://llmstxt.org) and a version of each page in Markdown (`index.html.md`).
+
 To build only the english version in development mode, without minifying it:
 
 ```bash
@@ -82,7 +84,7 @@ They run on every pull request and before every deploy.
 | -------------------------- | ----------------------------------------------------------------------- |
 | `npm run lint`             | Code, types, duplicated code (jscpd) and dead code (knip)               |
 | `npm run test:unit`        | Functions that don't need a browser, and the CloudFront one             |
-| `npm run test:integration` | Both pages in Chrome: content, translations, interactions and themes    |
+| `npm run test:integration` | Both pages in Chrome: content, translations, interactions, themes, SEO  |
 | `npm run test:size`        | Size of the pages, the script and the images                            |
 | `npm run test:performance` | Lighthouse: load time, FCP, LCP, accessibility, best practices and SEO  |
 

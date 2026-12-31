@@ -23,4 +23,22 @@ function getCoordinatesForPercent(percent) {
 	return [x.toFixed(3), y.toFixed(3)];
 }
 
-export default { calculateDays, pieChart };
+// The month needs two digits to be a valid date in HTML and in the JSON-LD
+function toIsoMonth(year, month) {
+	return `${year}-${String(month).padStart(2, "0")}`;
+}
+
+// The job that has no end date
+function getCurrentCompany(jobList) {
+	return jobList.find(({ roles }) => [...roles.values()].some(([, end]) => !end))?.company;
+}
+
+// The areas and technologies are the words in bold of the text about the person
+function getExpertise({ aboutMe, job }) {
+	return [...aboutMe.matchAll(/<strong>(.*?)<\/strong>/g)]
+		.flatMap(([, words]) => words.split(","))
+		.map((word) => word.trim())
+		.filter((word) => word && word.toLowerCase() !== job.toLowerCase());
+}
+
+export default { calculateDays, getCurrentCompany, getExpertise, pieChart, toIsoMonth };

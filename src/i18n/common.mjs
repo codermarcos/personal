@@ -14,6 +14,8 @@ const address = {
 const nick = "codermarcos";
 const phoneDigits = contacts_raw.phone.replace(/[^0-9]+/g, "");
 
+const site = "https://mr.codermarcos.zone/";
+
 const common = {
 	nick,
 	address,
@@ -50,7 +52,12 @@ const common = {
 		ext: "jpg",
 	},
 	name: "Marcos Gonçalves De Carvalho",
-	site: "http://codermarcos.zone/",
+	site,
+	// Portuguese is in the root of dist
+	pages: {
+		"pt-BR": site,
+		"en-US": `${site}en/`,
+	},
 };
 
 export default common;

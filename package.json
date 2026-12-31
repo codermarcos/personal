@@ -9,6 +9,7 @@
 	"scripts": {
 		"prebuild": "rimraf ./dist",
 		"build": "cross-env NODE_ENV=production webpack",
+		"postbuild": "node src/llms/build.mjs",
 		"build:dev": "cross-env NODE_ENV=development webpack",
 		"start": "cross-env NODE_ENV=development webpack serve",
 		"lint": "npm run lint:code && npm run lint:types && npm run lint:duplicates && npm run lint:dead-code",

@@ -4,7 +4,7 @@ import loadStyles from "./styles.mjs";
 import util from "./util.mjs";
 
 const description =
-	"Marcos Gonçalves ou codermarcos é um engenheiro software que ama desafios e resolver problemas, aqui tem pouco de sua carreira.";
+	"Marcos Gonçalves ou codermarcos é um engenheiro de software que ama desafios e resolver problemas, aqui tem um pouco de sua carreira.";
 
 const monthsOfYear = [
 	"Jan",
@@ -35,7 +35,7 @@ export default {
 	description,
 	meta: {
 		ogLocale: "pt_BR",
-		ogTitle: "codermarcos - Experiences of Marcos Gonçalves De Carvalho",
+		ogTitle: "codermarcos - Experiências de Marcos Gonçalves De Carvalho",
 		keywords:
 			"codermarcos, Marcos Gonçalves De Carvalho, Frontend, Backend, Devops, Programmer, Developer, Engineer",
 	},

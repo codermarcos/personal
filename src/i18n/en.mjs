@@ -42,7 +42,7 @@ export default {
 		...common,
 		...content,
 		...durations,
-		title: "codermarcos - Site oficial de Marcos Gonçalves De Carvalho",
+		title: "codermarcos - Experiences of Marcos Gonçalves De Carvalho",
 		job: "Software engineer",
 		language: "en-US",
 		from: "From",
