@@ -86,10 +86,6 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
     target_origin_id = aws_s3_bucket.frontend_bucket.bucket
     compress         = true
 
-    default_ttl = 86400 * 15
-    max_ttl     = 31536000
-    min_ttl     = 1
-
     viewer_protocol_policy = "redirect-to-https"
 
     function_association {
@@ -101,13 +97,13 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
   custom_error_response {
     error_code         = 404
     response_code      = 200
-    response_page_path = "./index.html"
+    response_page_path = "/index.html"
   }
 
   custom_error_response {
     error_code         = 403
     response_code      = 200
-    response_page_path = "./index.html"
+    response_page_path = "/index.html"
   }
 
   restrictions {
@@ -141,7 +137,7 @@ resource "aws_s3_bucket_policy" "frontend_bucket_policy" {
 }
 
 resource "aws_cloudfront_origin_access_control" "oac" {
-  name                              = "${local.name}-s3-cloudfront-oac"
+  name                              = "s3-cloudfront-oac"
   description                       = "Grant cloudfront access to s3 bucket ${aws_s3_bucket.frontend_bucket.id}"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
