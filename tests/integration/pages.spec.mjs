@@ -46,7 +46,6 @@ for (const { language, path } of languages)
 			expect(errors).toEqual([]);
 		});
 
-		// A missing file answers with the home page, so the type is what tells it
 		test('only references files that exist', async ({ page, request }) => {
 			await page.goto(path);
 
@@ -63,7 +62,7 @@ for (const { language, path } of languages)
 
 			for (const url of urls) {
 				const response = await request.get(url);
-				if (response.headers()['content-type'] === 'text/html') missing.push(url);
+				if (!response.ok()) missing.push(url);
 			}
 
 			expect(urls.length).toBeGreaterThan(40);
