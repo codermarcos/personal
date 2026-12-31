@@ -194,3 +194,7 @@ output "static_files_folder" {
 output "cloudfront_endpoint" {
   value = aws_cloudfront_distribution.s3_distribution.domain_name
 }
+
+output "distribution_id" {
+  value = aws_cloudfront_distribution.s3_distribution.id
+}
