@@ -55,7 +55,8 @@ jobs:
           cache: npm
 
       - name: Install
-        run: npm ci
+        # NODE_ENV is production here and every build tool is a devDependency
+        run: npm ci --include=dev
 
       - name: Build
         run: npm run build

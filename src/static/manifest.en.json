@@ -1,6 +1,8 @@
 {
+  "$schema": "https://json.schemastore.org/web-manifest.json",
 	"author": "codermarcos",
 	"short_name": "codermarcos",
+	"lang": "en-US",
 	"name": "Marcos Gonçalves De Carvalho | codermarcos",
 	"start_url": "/?source=pwa",
 	"background_color": "#666666",

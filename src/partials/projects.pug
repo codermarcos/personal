@@ -1,0 +1,30 @@
+ol(class=styles.projectsList, aria-label=args.projects)
+	each project in args.projectsList
+		li(class=styles.projectItem)
+			details
+				summary
+					- const { month, year } = project.date;
+					b #{project.summary.name}
+					time(datetime=`${year}-${month}`) #{args.monthsOfYear[month - 1]} #{year}
+				p #{project.summary.description}
+			dl(class=styles.projectCategories)
+				- const tagTypes = Object.keys(project.tags)
+				each tagType in tagTypes
+					each tagValue in project.tags[tagType]
+						dt #{tagType}
+						dd(class=(tagType === 'tecnologia' ? 'p-skill':''))
+							| #{tagValue}
+button(
+	type='button',
+	data-go-to='-250',
+	class=styles.seeMoreButton,
+	data-list-items=`.${styles.projectsList}`
+)
+	| #{args.seeRecent}
+button(
+	type='button',
+	data-go-to='250',
+	class=styles.seeMoreButton,
+	data-list-items=`.${styles.projectsList}`
+)
+	| #{args.seePrevious}

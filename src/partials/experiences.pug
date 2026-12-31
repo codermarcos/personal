@@ -1,0 +1,66 @@
+ol(class=styles.experiencesList, aria-label=args.experiences)
+	each job in args.jobList
+		- const roles = Array.from(job.roles.keys())
+		li(class=`${styles.experiencesItem} p-experience`)
+			details
+				summary
+					b #{job.company}
+					- const [, endDate] = job.roles.get(roles[0]);
+					if endDate
+						- const [startDate] = job.roles.get(roles[roles.length -1]);
+						- const days = util.calculateDays(startDate, endDate);
+
+						time(datetime=`P${days}D`)
+							- const text =
+							- days < 360
+							- ? (
+							-    days > 30
+							-    ? `${Math.ceil(days / 30)} ${args.months}`
+							-    : `${days} ${args.days}`
+							- )
+							- : `${Math.ceil(days / 360)} ${args.years}`;
+							| #{ text }
+					else
+						| #{args.currently}
+				p #{job.details}
+				ol
+					each role in roles
+						- const [start, end] = job.roles.get(role);
+						li
+							b #{role}
+
+							span #{args.from}
+								= ' '
+								- const [year, month] = start;
+								time(datetime=`${year}-${month}`)
+									| #{args.monthsOfYear[month - 1]} #{year}
+							span
+								if end
+									| #{args.to}
+									= ' '
+									- const [year, month] = end;
+									time(datetime=`${year}-${month}`)
+										| #{args.monthsOfYear[month - 1]} #{year}
+								else
+									| #{end}
+			picture
+				- const [image, ext, type] = job.logo
+				source(type='image/webp', srcset=`${image}.webp`, width='74', heigth='74', style=`width:${styles.experienceImageSize};max-height:${styles.experienceImageSize}`)
+				source(type=type, srcset=`${image}.${ext}`, width='74', heigth='74', style=`width:${styles.experienceImageSize};max-height:${styles.experienceImageSize}`)
+				img(src=`${image}.${ext}`, loading='lazy', width='74', heigth='74', style=`width:${styles.experienceImageSize};max-height:${styles.experienceImageSize}`, alt=job.company)
+
+button(
+	type='button',
+	data-go-to='-100',
+	class=styles.seeMoreButton,
+	data-list-items=`.${styles.experiencesList}`
+)
+	| #{args.seeRecent}
+
+button(
+	type='button',
+	data-go-to='100',
+	class=styles.seeMoreButton,
+	data-list-items=`.${styles.experiencesList}`
+)
+	| #{args.seePrevious}
