@@ -69,7 +69,6 @@
 			"webpack.config.ts"
 		],
 		"ignore": [
-			"**/src/i18n/{pt,en}.mjs",
 			"**/src/static/manifest.*.json"
 		],
 		"minLines": 5,
@@ -82,7 +81,7 @@
 	"knip": {
 		"entry": [
 			"src/index.ts",
-			"src/i18n/{pt,en}.mjs",
+			"src/i18n/{pt,en,content}.mjs",
 			"iac/functions.js",
 			"tests/unit/*.test.mjs"
 		],
