@@ -37,3 +37,6 @@ Provide a quick mental model of the frontend and where code lives.
   - `static/` - Images, favicons and other files copied as they are.
   - `vanilla.css.ts` - Main CSS-in-JS file using Vanilla Extract.
 - `iac/` - Terraform code for infrastructure management.
+- `tests/` - Automated tests. `server.mjs` serves `dist/` like the CDN does.
+  - `unit/` - Node test runner, no build needed.
+  - `integration/` - Playwright against the built pages.

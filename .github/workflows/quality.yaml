@@ -1,0 +1,62 @@
+name: Quality
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            script: lint
+          - name: Unit tests
+            script: test:unit
+          - name: Integration tests
+            script: test:integration
+            build: true
+            report: playwright-report
+          - name: Bundle size
+            script: test:size
+            build: true
+          - name: Performance
+            script: test:performance
+            build: true
+            report: lighthouse-report
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        if: matrix.build
+        run: npm run build
+
+      - name: ${{ matrix.name }}
+        run: npm run ${{ matrix.script }}
+
+      - name: Upload report
+        if: ${{ !cancelled() && matrix.report }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.report }}
+          path: ${{ matrix.report }}
+          if-no-files-found: ignore
+          retention-days: 7

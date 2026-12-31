@@ -23,5 +23,9 @@ terraform.rc
 /node_modules
 
 /dist
+/lighthouse-report
+/.lighthouseci
+/playwright-report
+/test-results
 /distOut
 

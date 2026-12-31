@@ -81,7 +81,7 @@ export default {
 			},
 			phone: {
 				text: contacts_raw.phone,
-				href: `telto:${contacts_raw.phone.replace(/[^0-9]+/g, "")}`,
+				href: `tel:${contacts_raw.phone.replace(/[^0-9]+/g, "")}`,
 			},
 			maps: {
 				text: `${address.city} - ${address.state}`,
@@ -437,7 +437,7 @@ export default {
 				tags: {
 					company: ["groove tech", "stone"],
 					category: ["work"],
-					technology: ["typescript", "react", "mobx", "jest"],
+					technology: ["typescript", "react", "mobx", "jest", "k8s"],
 				},
 			},
 			{
@@ -557,6 +557,7 @@ export default {
 					category: ["work"],
 					technology: [
 						"typescript",
+						"react query",
 						"next",
 						"jest",
 						"docker",

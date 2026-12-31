@@ -70,7 +70,7 @@ function setupPrint(allDetails: NodeListOf<HTMLDetailsElement>) {
 function setupHorizontalScroll() {
 	const articles =
 		document.querySelector('[aria-label="Articles and posts"]') ??
-		document.querySelector('Artigos e postagens');
+		document.querySelector('[aria-label="Artigos e postagens"]');
 	document.addEventListener(
 		'wheel',
 		(e) => {

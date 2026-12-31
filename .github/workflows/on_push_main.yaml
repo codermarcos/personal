@@ -20,8 +20,13 @@ env:
   TF_VERSION: latest
 
 jobs:
+  quality:
+    name: Quality
+    uses: ./.github/workflows/quality.yaml
+
   default:
     name: Build and deploy
+    needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -83,7 +88,8 @@ jobs:
       - name: Deploy
         working-directory: ./iac
         run: |
-          terraform init
+          # The cached .terraform may have an older backend configuration
+          terraform init -reconfigure
           terraform apply -auto-approve
 
       # The files keep the same names, so without it the CDN serves the old ones
