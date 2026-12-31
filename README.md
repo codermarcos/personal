@@ -142,6 +142,12 @@ terraform -chdir=iac state pull
 terraform -chdir=iac apply
 ```
 
+6. Clear the CDN cache, otherwise it keeps serving the old files:
+
+```bash
+aws cloudfront create-invalidation --distribution-id "$(terraform -chdir=iac output -raw distribution_id)" --paths "/*"
+```
+
 > To learn more [Terrafom](https://learn.hashicorp.com/terraform).
 
 ## 🔥 Destroy environment locally
