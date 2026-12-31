@@ -9,6 +9,11 @@ on:
       - README.md
       - .editorconfig
 
+# One deploy at a time, the next one waits instead of canceling it
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 env:
   AWS_REGION: us-east-1
   NODE_ENV: production
@@ -72,9 +77,25 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.13.2"
+          # The wrapper adds its own text to the outputs read below
+          terraform_wrapper: false
 
       - name: Deploy
         working-directory: ./iac
         run: |
           terraform init
           terraform apply -auto-approve
+
+      # The files keep the same names, so without it the CDN serves the old ones
+      - name: Clear CDN cache
+        working-directory: ./iac
+        run: |
+          distribution_id="$(terraform output -raw distribution_id)"
+          invalidation_id="$(aws cloudfront create-invalidation \
+            --distribution-id "$distribution_id" \
+            --paths '/*' \
+            --query Invalidation.Id \
+            --output text)"
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$distribution_id" \
+            --id "$invalidation_id"
