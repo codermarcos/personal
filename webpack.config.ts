@@ -24,9 +24,12 @@ const configurationForStyle: webpack.Configuration = {
 	entry: {
 		styles: './src/styles.ts',
 	},
-	watch: true,
+	// Keeps the dev server out of this bundle: the pages read dist/styles.* from
+	// disk, in Node, so it can't live in memory nor receive the HMR client.
+	// @ts-expect-error webpack accepts `false`, but the dev server types don't
+	devServer: false,
 	resolve: {
-		extensions: ['.ts', '.css'],
+		extensions: ['.ts', '.js', '.css'],
 	},
 	experiments: {
 		outputModule: true,
@@ -76,9 +79,6 @@ const getByLanguage = (l?: Language): webpack.Configuration => {
 
 	return {
 		mode: process.env.NODE_ENV === 'development' ? 'development' : 'production',
-		entry: {
-			main: './src/index.ts',
-		},
 		output: {
 			path: outDir,
 			filename: '[name].js',
@@ -130,6 +130,11 @@ const getByLanguage = (l?: Language): webpack.Configuration => {
 				css: {
 					inline: true,
 				},
+				// The pages read the styles from there, so rebuild them on change
+				watchFiles: {
+					paths: [rootOutDir],
+					includes: [/[\\/]styles\.(css|js)$/],
+				},
 				preprocessor: 'pug',
 			}),
 			new HtmlInlineCssWebpackPlugin(),
@@ -140,4 +145,6 @@ const getByLanguage = (l?: Language): webpack.Configuration => {
 
 export const parallelism = 1;
 
-export default process.env.NODE_ENV === 'development' ? getByLanguage('en') : [configurationForStyle, getByLanguage(), getByLanguage('en')];
+export default process.env.NODE_ENV === 'development'
+	? [configurationForStyle, getByLanguage('en')]
+	: [configurationForStyle, getByLanguage(), getByLanguage('en')];
