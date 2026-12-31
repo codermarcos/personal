@@ -12,11 +12,38 @@ const address = {
 };
 
 const nick = "codermarcos";
+const phoneDigits = contacts_raw.phone.replace(/[^0-9]+/g, "");
 
 const common = {
 	nick,
 	address,
 	contacts_raw,
+	contacts: {
+		linkedin: {
+			text: `linkedin.com/in/${nick}`,
+			href: `https://www.linkedin.com/in/${nick}`,
+		},
+		github: {
+			text: `github.com/${nick}`,
+			href: `https://github.com/${nick}`,
+		},
+		gmail: {
+			text: contacts_raw.email,
+			href: `mailto:${contacts_raw.email}`,
+		},
+		whatsapp: {
+			text: contacts_raw.phone,
+			href: `https://api.whatsapp.com/send?phone=${phoneDigits}`,
+		},
+		phone: {
+			text: contacts_raw.phone,
+			href: `tel:${phoneDigits}`,
+		},
+		maps: {
+			text: `${address.city} - ${address.state}`,
+			href: address.url,
+		},
+	},
 	photo: {
 		file: "/images/profile",
 		type: "image/jpeg",

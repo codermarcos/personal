@@ -90,6 +90,13 @@ for (const { language, path } of languages)
 		});
 	});
 
+test('both languages have the same texts', async () => {
+	const { default: pt } = await import('../../src/i18n/pt.mjs');
+	const { default: en } = await import('../../src/i18n/en.mjs');
+
+	expect(Object.keys(en.args).sort()).toEqual(Object.keys(pt.args).sort());
+});
+
 test('answers the urls like the CDN', async ({ request }) => {
 	for (const [url, language] of [
 		['/', 'pt-BR'],

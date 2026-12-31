@@ -130,10 +130,11 @@ const getByLanguage = (l?: Language): webpack.Configuration => {
 				css: {
 					inline: true,
 				},
-				// The pages read the styles from there, so rebuild them on change
+				// The pages read the styles and the content from there, so rebuild
+				// them on change
 				watchFiles: {
-					paths: [rootOutDir],
-					includes: [/[\\/]styles\.(css|js)$/],
+					paths: [rootOutDir, resolve('./src/i18n')],
+					includes: [/[\\/]styles\.(css|js)$/, /[\\/]content\.mjs$/],
 				},
 				preprocessor: 'pug',
 			}),

@@ -32,7 +32,8 @@ Provide a quick mental model of the frontend and where code lives.
 - `src/` - Main source code for the frontend, including templates, styles, and assets.
   - `index.pug` - Main entry template.
   - `index.ts` - Client behavior of the page (buttons, lists and print).
-  - `i18n/` - Content of the site in each language (`pt.mjs` and `en.mjs`) and shared data.
+  - `i18n/` - Texts of the page in each language (`pt.mjs` and `en.mjs`) and shared data.
+    - `content.mjs` - Projects, experiences, courses and articles, once for both languages. Only the translated texts have the keys `pt` and `en`.
   - `partials/` - Shared Pug templates and SVG icon templates.
   - `static/` - Images, favicons and other files copied as they are.
   - `vanilla.css.ts` - Main CSS-in-JS file using Vanilla Extract.
