@@ -4,33 +4,13 @@
 		"name": "codermarcos"
 	},
 	"bundle": "./dist",
-	"dependencies": {
-		"csx": "^10.0.2",
-		"copy-webpack-plugin": "^13.0.1",
-		"cross-env": "^10.0.0",
-		"html-webpack-plugin": "^5.6.4",
-		"imagemin-webp-webpack-plugin": "^3.3.6",
-		"pug": "^2.0.4",
-		"pug-loader": "^2.4.0",
-		"puppeteer": "^24.20.0",
-		"rimraf": "^6.0.1",
-		"ts-loader": "^9.5.4",
-		"ts-node": "^10.9.2",
-		"typescript": "^5.9.2",
-		"typestyle": "^2.1.0",
-		"webpack": "^5.101.3",
-		"webpack-cli": "^6.0.1",
-		"webpack-dev-server": "^5.2.2",
-		"webpack-watch-files-plugin": "^1.2.1"
-	},
 	"description": "My personal website",
 	"name": "cv-codermarcos-zone",
 	"scripts": {
-		"build": "cross-env NODE_ENV=production webpack",
-		"postbuild": "ts-node ./extract-css.ts",
 		"prebuild": "rimraf ./dist",
-		"start": "cross-env NODE_ENV=development webpack serve",
-		"watch": "nodemon -e ts --watch webpack.config.ts --ignore src/ --exec \"npm run start\""
+		"build": "cross-env NODE_ENV=production webpack",
+		"build:dev": "cross-env NODE_ENV=development webpack",
+		"start": "cross-env NODE_ENV=development webpack serve"
 	},
 	"version": "0.0.0",
 	"engines": {
@@ -42,6 +22,25 @@
 		"@types/node": "^24.4.0",
 		"@types/webpack": "^5.28.5",
 		"@types/webpack-dev-server": "^4.7.2",
-		"@types/webpack-watch-files-plugin": "^1.1.3"
+		"@types/webpack-watch-files-plugin": "^1.1.3",
+		"@vanilla-extract/css": "^1.18.0",
+		"@vanilla-extract/webpack-plugin": "^2.3.25",
+		"copy-webpack-plugin": "^13.0.1",
+		"cross-env": "^10.1.0",
+		"css-loader": "^7.1.3",
+		"css-minimizer-webpack-plugin": "^7.0.4",
+		"csx": "^10.0.2",
+		"html-bundler-webpack-plugin": "^4.22.0",
+		"html-inline-css-webpack-plugin": "^1.11.2",
+		"mini-css-extract-plugin": "^2.10.0",
+		"pug": "^3.0.3",
+		"rimraf": "^6.1.3",
+		"ts-loader": "^9.5.4",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.9.3",
+		"webpack": "^5.105.0",
+		"webpack-cli": "^6.0.1",
+		"webpack-dev-server": "^5.2.3",
+		"webpack-watch-files-plugin": "^1.2.1"
 	}
 }

@@ -1,0 +1,33 @@
+ul(class=`p-contact h-card ${styles.headerContacts}`)
+	li(title='linkedin')
+		a(class='u-url', href=args.contacts.linkedin.href, target='_blank', rel='noopener')
+			figure
+				include @partials/icons/linkedin.pug
+				figcaption #{args.contacts.linkedin.text}
+	li(title='github')
+		a(class='u-url', href=args.contacts.github.href, target='_blank', rel='noopener')
+			figure
+				include @partials/icons/github.pug
+				figcaption #{args.contacts.github.text}
+	li(title='gmail')
+		a(class='u-email', href=args.contacts.gmail.href, target='_blank', rel='noopener')
+			figure
+				include @partials/icons/gmail.pug
+				figcaption #{args.contacts.gmail.text}
+	if args.language === 'pt-BR'
+		li(title='whatsapp')
+			a(href=args.contacts.whatsapp.href, target='_blank', rel='noopener')
+				figure
+					include @partials/icons/whatsapp.pug
+					figcaption(class='p-tel') #{args.contacts.whatsapp.text}
+	else
+		li(title='phone')
+			a(href=args.contacts.phone.href, target='_blank', rel='noopener')
+				figure
+					include @partials/icons/phone.pug
+					figcaption(class='p-tel') #{args.contacts.phone.text}
+	li(title='address')
+		a(href=args.contacts.maps.href, target='_blank', rel='noopener')
+			figure
+				include @partials/icons/maps.pug
+				figcaption(class='p-adr') #{args.contacts.maps.text}

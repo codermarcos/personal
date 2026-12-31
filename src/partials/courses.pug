@@ -1,0 +1,39 @@
+ol(class=styles.academicList, aria-label=args.academic)
+	each academic in args.academicList
+		li(class=`${styles.academicItem} p-education`)
+			p
+				b #{academic.summary.course}
+				br
+				| #{academic.summary.school}
+			- const { start, end } = academic;
+			- const { year, month } = start;
+			span #{args.from}
+				= ' '
+				time(datetime=`${year}-${month}`)
+					| #{args.monthsOfYear[month - 1]} #{year}
+
+			span
+				if typeof end !== 'string'
+					| #{args.to}
+					= ' '
+					- const { year, month } = end;
+					time(datetime=`${year}-${month}`)
+						| #{args.monthsOfYear[month - 1]} #{year}
+				else
+					| #{end}
+
+button(
+	type='button',
+	data-go-to='-100',
+	class=styles.seeMoreButton,
+	data-list-items=`.${styles.academicList}`
+)
+	| #{args.seeRecent}
+
+button(
+	type='button',
+	data-go-to='100',
+	class=styles.seeMoreButton,
+	data-list-items=`.${styles.academicList}`
+)
+	| #{args.seePrevious}
