@@ -15,8 +15,13 @@ env:
   TF_VERSION: latest
 
 jobs:
+  quality:
+    name: Quality
+    uses: ./.github/workflows/quality.yaml
+
   default:
     name: Build and deploy
+    needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 30
 

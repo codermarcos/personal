@@ -11,6 +11,7 @@ This is my **personal website**.
 > - [📑 Available Scripts](#️-available-scripts)
 >   - [Server for development](#️server-for-development)
 >   - [Build](#️build)
+>   - [Lint and tests](#lint-and-tests)
 > - [⬆️ Deploy environment locally](#-deploy-environment-locally)
 > - [🔥 Destroy environment locally](#-destroy-environment-locally)
 > - [📚 Learn more](#learn-more)
@@ -72,6 +73,20 @@ To build only the english version in development mode, without minifying it:
 ```bash
 npm run build:dev
 ```
+
+### Lint and tests
+
+They run on every pull request and before every deploy.
+
+| Script                     | What it checks                                                          |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `npm run lint`             | Code, types, duplicated code (jscpd) and dead code (knip)               |
+| `npm run test:unit`        | Functions that don't need a browser, and the CloudFront one             |
+| `npm run test:integration` | Both pages in Chrome: content, translations, interactions and themes    |
+| `npm run test:size`        | Size of the pages, the script and the images                            |
+| `npm run test:performance` | Lighthouse: load time, FCP, LCP, accessibility, best practices and SEO  |
+
+All of them but `lint` and `test:unit` need a [build](#️build) and Chrome installed. The limits are in `package.json` and `lighthouserc.json`.
 
 ## ⬆ Deploy it manually
 
