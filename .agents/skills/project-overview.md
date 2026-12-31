@@ -1,6 +1,6 @@
 ---
 name: Project Overview
-description: Quick mental model of the backend architecture and where code lives.
+description: Quick mental model of the frontend and its infrastructure, and where code lives.
 ---
 
 # Project Overview
@@ -15,20 +15,25 @@ Provide a quick mental model of the frontend and where code lives.
 | - | - |
 | pug | Used to write template engine |
 | typescript | Used to write frontend code |
-| dotenv | Environment variables |
 | webpack | Bundling frontend assets |
+| html-bundler-webpack-plugin | Rendering the Pug pages with the data of each language |
 | csx | CSS-in-JS helper used with Vanilla Extract |
 | @vanilla-extract/css | CSS-in-JS library for writing styles in TypeScript |
 
 ## Key Facts
 
 - Static frontend built in typeScript using Node.js 24.x that is provided in a S3 bucket with Cloudfront.
-- Infrastructure is managed with AWS CDK.
+- Infrastructure is managed with Terraform.
+- The site has two languages: Portuguese in the root of `dist/` and English in `dist/en/`.
+- The styles are built first, to `dist/styles.js` and `dist/styles.css`; the files in `src/i18n/` read both to give the pages their classes and inline CSS.
 
 ## Directory Map
 
 - `src/` - Main source code for the frontend, including templates, styles, and assets.
   - `index.pug` - Main entry template.
+  - `index.ts` - Client behavior of the page (buttons, lists and print).
+  - `i18n/` - Content of the site in each language (`pt.mjs` and `en.mjs`) and shared data.
   - `partials/` - Shared Pug templates and SVG icon templates.
+  - `static/` - Images, favicons and other files copied as they are.
   - `vanilla.css.ts` - Main CSS-in-JS file using Vanilla Extract.
-- `cdk/` - AWS CDK code for infrastructure management.
+- `iac/` - Terraform code for infrastructure management.

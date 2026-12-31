@@ -49,7 +49,7 @@ In the project directory, you can run:
 
 ### Server for development
 
-Runs the app in the development mode this server compiles and hot-reloads with linter locally:
+Runs the app in the development mode this server compiles and hot-reloads locally, only the english version:
 
 ```bash
 npm start
@@ -65,6 +65,12 @@ Builds the app for production to the `dist` folder.
 
 ```bash
 npm run build
+```
+
+To build only the english version in development mode, without minifying it:
+
+```bash
+npm run build:dev
 ```
 
 ## ⬆ Deploy it manually
@@ -144,6 +150,6 @@ This project exists thanks to all these people.
 [![Marcos](https://avatars3.githubusercontent.com/u/12430365?s=100)](https://github.com/codermarcos)
 
 [terraform-download]: https://learn.hashicorp.com/tutorials/terraform/install-cli
-[node-download]: https://nodejs.org/download/release/v14.14.0/
+[node-download]: https://nodejs.org/download/release/v24.5.0/
 [terraform-version]: https://img.shields.io/badge/terraform-latest-blue
 [node-version]: https://img.shields.io/badge/node-latest-blue
