@@ -22,42 +22,43 @@ html(lang=args.language)
 			hgroup
 				h1(class=`p-name ${styles.name}`) #{args.name}
 				h2(class=`p-job-title ${styles.role}`) #{args.job}
-			//- nav(class=styles.headerContactsWrapper)
-			//- 	include @partials/contacts.pug
-			//- p(class=`${styles.headerAbout} p-summary`) !{args.aboutMe}
+			nav(class=styles.headerContactsWrapper)
+				include @partials/contacts.pug
+			p(class=`${styles.headerAbout} p-summary`) !{args.aboutMe}
 
-		//- main(class=styles.contentWrapper)
-		//- 	section(class=styles.contentSkills)
-		//- 		include @partials/graph.pug
-		//- 		ol(class=styles.skillsZone, aria-label=args.skillZone)
-		//- 			li(class='p-skill') Frontend
-		//- 			li(class='p-skill') Devops
-		//- 			li(class='p-skill') Backend
+		main(class=styles.contentWrapper)
+			section(class=styles.contentSkills)
+				include @partials/graph.pug
+				ol(class=styles.skillsZone, aria-label=args.skillZone)
+					li(class='p-skill') Frontend
+					li(class='p-skill') Devops
+					li(class='p-skill') Backend
 
-		//- 	section(id='list-projects', class=styles.contentProjects)
-		//- 		include @partials/projects.pug
+			section(id='list-projects', class=styles.contentProjects)
+				include @partials/projects.pug
 
-		//- 	section(id='list-experiences', class=styles.contentExperiences)
-		//- 		include @partials/experiences.pug
+			section(id='list-experiences', class=styles.contentExperiences)
+				include @partials/experiences.pug
 
-		//- 	section(id='list-courses', class=styles.contentAcademic)
-		//- 		include @partials/courses.pug
+			section(id='list-courses', class=styles.contentAcademic)
+				include @partials/courses.pug
 
-		//- 	section(class=styles.contentArticles)
-		//- 		ol(class=styles.articlesList, aria-label=args.articlesAndPosts)
-		//- 			each articleOrPost in args.articlesAndPostsList
-		//- 				li(class=styles.articlesItem)
-		//- 					a(href=articleOrPost.link)
-		//- 						article
-		//- 							figure
-		//- 								picture
-		//- 									- const [image, ext, type] = articleOrPost.image
-		//- 									source(type='image/webp', srcset=`${image}.webp`, width='229', height='229', style=`width:${styles.articleImageSize}`)
-		//- 									source(type=type, srcset=`${image}.${ext}`, width='229', height='229', style=`width:${styles.articleImageSize}`)
-		//- 									img(src=`${image}.${ext}`, loading='lazy', width='229', height='229', style=`width:${styles.articleImageSize}`, alt=articleOrPost.title)
-		//- 								figcaption #{articleOrPost.title}
-		//- 							- const { month, year } = articleOrPost.date;
-		//- 							i #{articleOrPost.platform}
-		//- 							time(datetime=`${year}-${month}`)
-		//- 								| #{args.monthsOfYear[month - 1]} #{year}
+			section(class=styles.contentArticles)
+				ol(class=styles.articlesList, aria-label=args.articlesAndPosts)
+					each articleOrPost in args.articlesAndPostsList
+						li(class=styles.articlesItem)
+							a(href=articleOrPost.link)
+								article
+									figure
+										picture
+											- const [image, ext, type] = articleOrPost.image
+											source(type='image/webp', srcset=`${image}.webp`, width='229', height='229', style=`width:${styles.articleImageSize}`)
+											source(type=type, srcset=`${image}.${ext}`, width='229', height='229', style=`width:${styles.articleImageSize}`)
+											img(src=`${image}.${ext}`, loading='lazy', width='229', height='229', style=`width:${styles.articleImageSize}`, alt=articleOrPost.title)
+										figcaption #{articleOrPost.title}
+									- const { month, year } = articleOrPost.date;
+									i #{articleOrPost.platform}
+									time(datetime=`${year}-${month}`)
+										| #{args.monthsOfYear[month - 1]} #{year}
 		include @partials/json-ld.pug
+		script(src='./index.ts', defer)
