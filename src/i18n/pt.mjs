@@ -883,20 +883,6 @@ export default {
 			},
 			{
 				summary: {
-					name: "queue-code",
-					description:
-						"Backend que armazenava o código que é retirado no toten quando o cliente vai até uma agência.",
-				},
-				details: "",
-				date: { year: 2018, month: 11 },
-				tags: {
-					company: ["everis", "santander"],
-					category: ["work"],
-					technology: ["typescript", "node", "express", "jest", "jenkins"],
-				},
-			},
-			{
-				summary: {
 					name: "serasa-consumidor",
 					description:
 						"Projeto do site do serasa consumidor onde o cliente consegue entrar e verificar seu score.",
@@ -1225,8 +1211,28 @@ export default {
 		jobList: [
 			{
 				company: "Ifood",
-				roles: new Map([["Software engineer", [[2025, 2]]]]),
-				details: "",
+				roles: new Map([["Engenheiro de software", [[2025, 2]]]]),
+				details: `Contribuí com três grandes iniciativas na empresa.
+Restaurant Capacity Management: projetei e mantive sistemas de previsão
+para otimizar a vazão dos restaurantes e o equilíbrio das entregas
+nos horários de pico. Construí um pipeline em Python com
+MLForecast + LightGBM para prever lacunas de utilização a partir dos
+dados de pedidos no Databricks. Entreguei um backend em NestJS + GraphQL
+e um micro frontend em React integrado ao nosso portal de operações
+para visualizar e ajustar a capacidade em tempo real.
+Shopping Picker: melhorei o aplicativo de separação de pedidos usado
+pelos operadores de supermercado, para tornar a montagem dos pedidos
+mais eficiente. Desenvolvi um notificador luminoso com
+Raspberry Pi Pico (Python) e integrei alertas sonoros ao nosso
+aplicativo web em Next.js. Construí microsserviços de backend orientados
+a eventos com Node.js, Lambda e SQS para garantir a sincronização de
+produtos entre as lojas com baixa latência.
+Hackathon do iFood - Smart Menu Generator: liderei um time que criou uma
+ferramenta com IA para digitalizar cardápios de restaurantes. Usamos visão
+computacional para ler cardápios impressos, LLMs para adaptar as descrições
+ao formato do iFood e modelos de texto para imagem para gerar
+automaticamente as fotos dos pratos, simplificando a entrada de pequenos
+comerciantes.`,
 				logo: ["/images/companies/ifood", "gif", "image/gif"],
 			},
 			{
@@ -1240,7 +1246,24 @@ export default {
 						],
 					],
 				]),
-				details: "",
+				details: `Aqui, estou construindo um produto focado em engajamento de
+usuários, que inclui soluções plug-and-play como chat, blog e um painel de
+gestão. Tenho a oportunidade de atuar em diferentes papéis: Frontend,
+Backend e DevOps. O produto também inclui funcionalidades com IA, como
+geração automática de conteúdo para posts de blog e redes sociais,
+sugestões e melhorias de texto para ajudar os usuários a escrever artigos
+mais rápido, chatbots e IA conversacional para melhorar o suporte ao
+cliente e sistemas de recomendação para aumentar a personalização e o
+engajamento.
+Para fortalecer minha base nessa área, comecei um bacharelado em
+Ciência de Dados.
+A stack de infraestrutura é AWS com Terraform para o provisionamento e
+GitHub Actions para os pipelines de CI/CD. No Frontend, React e Next.js com
+TypeScript, às vezes Preact com Vite, e bibliotecas como React Query. No
+Backend, arquitetura serverless com Node.js + TypeScript e bancos de dados
+principalmente orientados a documentos, complementados por Postgres para as
+necessidades relacionais. Também tivemos algumas integrações com a API da
+OpenAI, como geração de texto, moderação e geração de imagens.`,
 				logo: ["/images/companies/arena", "gif", "image/gif"],
 			},
 			{
@@ -1254,7 +1277,22 @@ export default {
 						],
 					],
 				]),
-				details: "",
+				details: `Nesta função, comecei dividindo uma aplicação frontend
+monolítica, um grande projeto Next.js com TypeScript rodando no ECS, em
+aplicações menores e independentes, seguindo uma arquitetura de
+microfrontends. Publicamos esses microfrontends sob o mesmo domínio usando
+o CloudFront, garantindo uma experiência contínua para o usuário. Para
+gerenciá-los de forma eficaz, adotamos o Rush para construir um monorepo,
+o que nos permitiu coordenar todas as aplicações e compartilhar pacotes em
+comum. Também introduzi o Cypress para implementar testes de ponta a ponta,
+melhorando a qualidade e a confiabilidade dos microfrontends.
+Depois dessa iniciativa, passei para o time de Plataforma, onde fui
+responsável por construir soluções que davam suporte a vários times de
+produto. Meu trabalho incluía gerenciar recursos de nuvem como ECS, S3,
+CloudFront e Route53, e aprimorar os pipelines de CI/CD com melhores
+estratégias de deploy e rollback. Neste projeto, usei AWS com
+infraestrutura como código (IaC) com Pulumi e montei o pipeline com
+GitHub Actions.`,
 				logo: ["/images/companies/loft", "gif", "image/gif"],
 			},
 			{
@@ -1331,7 +1369,18 @@ export default {
 						],
 					],
 				]),
-				details: "",
+				details: `Como líder técnico nesta função, precisei trabalhar minhas
+principais lacunas, o que me deu a oportunidade de crescer como
+profissional de DevOps. Isso incluiu trabalhar diretamente com os
+principais provedores de nuvem, como AWS, GCP e Azure, onde utilizei
+recursos como Storage, Lambdas, ECS, API Gateways e Kubernetes como
+serviço. Grande parte disso foi feita como código (IaC), usando Terraform
+ou CloudFormation. Trabalhei em vários projetos para diferentes clientes,
+como Stone, Americanas (B2W), Infracommerce e Neojets, atendendo às
+principais necessidades desses projetos com stacks como React (e seu
+ecossistema, como Redux, Sagas, Styled Components, RTL etc.), Cypress,
+TypeScript e Node.js com diferentes frameworks, como Express, Next.js e
+Nest.js.`,
 				logo: ["/images/companies/groove", "gif", "image/gif"],
 			},
 			{
@@ -1359,7 +1408,16 @@ export default {
 						],
 					],
 				]),
-				details: "",
+				details: `Tive a oportunidade de recrutar pessoas para formar um time
+de Frontend, assumindo a liderança do meu time e ajudando as pessoas em
+vários pontos além da tecnologia. Nosso time era responsável por contribuir
+com a substituição de um monólito de atendimento das unidades. Nossa
+estratégia foi usar uma arquitetura de micro frontends com Vue.js, PostCSS
+e testes em Jest e, para orquestrar os microsserviços, um BFF em Node.js
+com GraphQL e TypeScript. Usávamos GCP com K8s e monitoramento com o
+conjunto de soluções da Elastic. Depois de alguns meses o time estava muito
+maduro, e então tive o desafio de entrar em outro time na posição de Tech
+Lead.`,
 				logo: ["/images/companies/dasa", "gif", "image/gif"],
 			},
 			{
@@ -1373,7 +1431,17 @@ export default {
 						],
 					],
 				]),
-				details: "",
+				details: `Trabalhei em um time responsável pelo sistema usado pelos
+gerentes de conta. Esse sistema era um monólito construído com Java e JSF.
+Meu papel era ajudar a dividi-lo em Frontend e Backend. O novo Frontend foi
+construído com Angular X, SASS e testes em Jasmine e Karma, e rodava em
+Kubernetes, então eu era responsável por criar as imagens Docker. No
+pipeline usávamos Jenkins, e eu também era responsável por criá-lo. Esse
+Frontend se conectava a uma API RESTful, mas não trabalhei no Backend em
+Java deste projeto.
+Trabalhei, porém, em outro Backend, feito em Node.js, responsável por se
+comunicar com os totens que controlam as filas das agências. Nesse serviço
+usamos Express, WebSockets e, nos testes, Mocha, Chai e Sinon.`,
 				logo: ["/images/companies/santander", "gif", "image/gif"],
 			},
 			{
@@ -1401,7 +1469,16 @@ export default {
 						],
 					],
 				]),
-				details: "",
+				details: `Contribuí com o desenvolvimento e a evolução da plataforma
+de análise de crédito, com ferramentas como o Serasa Score. Construí e
+mantive interfaces web de alta performance usando Node.js, Angular (X),
+TypeScript e SASS, com as melhores práticas de UX/UI por meio de um Design
+System usado em toda a empresa. Implementei testes automatizados com Karma,
+Jasmine e Protractor para garantir a qualidade, a confiabilidade e a
+manutenibilidade das aplicações. Também dei suporte aos pipelines de DevOps
+e à infraestrutura, usando Bitbucket para o controle de versão, Jenkins para
+a orquestração de CI/CD e Docker (junto com práticas de contêineres) para
+agilizar builds, deploys e ambientes.`,
 				logo: ["/images/companies/serasa", "gif", "image/gif"],
 			},
 			{
@@ -1443,7 +1520,21 @@ export default {
 						],
 					],
 				]),
-				details: "",
+				details: `Trabalhei com frontend e backend usando Node.js e
+TypeScript, em muitos produtos e subprodutos web. Entre eles, vale mencionar
+um e-commerce construído inicialmente como um monólito com ASP, Postgres e
+jQuery, usando MVC e a API do MercadoPago. Esse projeto logo foi dividido em
+frontend com AngularJS e Bootstrap e backend com Node.js e Express. Por causa
+da demanda, surgiu um novo produto, um BI (business intelligence) com
+diferentes gráficos e relatórios, usando D3.js; usamos Gulp para automatizar
+algumas tarefas e SASS para construir os estilos. Também liderei um projeto
+de ponto de venda, usando Angular X e, no backend, as soluções do Firebase
+(Cloud Functions e Firestore); nos testes, usamos os recursos nativos do
+Angular: Karma, Jasmine e Protractor com Selenium. Nesse trabalho, tive a
+iniciativa de criar um sistema de helpdesk para nossos clientes, construído
+com Angular 2 ~ 4, Node.js e Loopback. Usávamos Bitbucket e CircleCI para
+CI/CD. Não criei o site da empresa, mas trabalhei no SEO e no posicionamento
+dele.`,
 				logo: ["/images/companies/softclass", "gif", "image/gif"],
 			},
 		],

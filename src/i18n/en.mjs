@@ -367,6 +367,29 @@ export default {
 			},
 			{
 				summary: {
+					name: "model-book-frontend",
+					description: "An application to store photos of models.",
+				},
+				details: "",
+				date: { year: 2023, month: 6 },
+				tags: {
+					category: ["freelancer"],
+					cloud: ["aws"],
+					technology: [
+						"typescript",
+						"cdk",
+						"lambda",
+						"api gateway",
+						"cloudfront",
+						"cognito",
+						"sqs",
+						"sns",
+						"s3",
+					],
+				},
+			},
+			{
+				summary: {
 					name: "model-book-backend",
 					description:
 						"Serveless backend application low cost to store photos of models with photo upload from client-side.",
@@ -405,7 +428,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "aplicativo - vende - mais",
+					name: "aplicativo-vende-mais",
 					description:
 						"An app built using React Native for the salespeople who sold insurance on the streets.",
 				},
@@ -563,7 +586,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "upper - site",
+					name: "upper-site",
 					description:
 						"A conceptual website that I created for a company I co- founded with my partner.",
 				},
@@ -600,7 +623,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "simple - mask - money",
+					name: "simple-mask-money",
 					description:
 						"A npm package I created for input masking of currency type",
 				},
@@ -610,7 +633,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "jornada - engenheiro - de - software",
+					name: "jornada-engenheiro-de-software",
 					description: "A study roadmap for my mentees.",
 				},
 				details: "",
@@ -622,7 +645,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "rust - simple - parser",
+					name: "rust-simple-parser",
 					description: "A HTML parser that I developed to study Rust.",
 				},
 				details: "",
@@ -631,7 +654,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "vue - cli",
+					name: "vue-cli",
 					description:
 						"A small contribution to the documentation on how to use Vue.js with http - server.",
 				},
@@ -641,7 +664,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "react - typescript",
+					name: "react-typescript",
 					description:
 						"A React project to be used as a setup template for other projects.",
 				},
@@ -654,7 +677,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "rust - live - md",
+					name: "rust-live-md",
 					description:
 						"My second project in Rust, implementing a Markdown editor using a WebSocket API.",
 				},
@@ -667,7 +690,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "rust - sorting - algorithms",
+					name: "rust-sorting-algorithms",
 					description:
 						"My first project using Rust, implementing various sorting algorithms.",
 				},
@@ -677,7 +700,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "stratus - spa",
+					name: "stratus-spa",
 					description:
 						"The frontend of an application that aimed to find cost- saving opportunities in the cloud.",
 				},
@@ -699,7 +722,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "micro - frontends",
+					name: "micro-frontends",
 					description: "A short pocket guide on micro frontends.",
 				},
 				details: "",
@@ -708,7 +731,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "sexy - boy",
+					name: "sexy-boy",
 					description: "An adult website for video streaming.",
 				},
 				details: "",
@@ -717,7 +740,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "pock - graphql - middleware",
+					name: "pock-graphql-middleware",
 					description:
 						"A proof of concept to test the efficiency of using GraphQL as a Backend for Frontend(BFF) approach.",
 				},
@@ -727,7 +750,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "jogo - da - velha - js",
+					name: "jogo-da-velha-js",
 					description:
 						"A package containing the script for implementing a Tic - Tac - Toe game.",
 				},
@@ -737,7 +760,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "jogo - da - velha - api",
+					name: "jogo-da-velha-api",
 					description:
 						"An API for playing Tic - Tac - Toe using a package I created, along with WebSockets.",
 				},
@@ -795,7 +818,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "manifest - app - web",
+					name: "manifest-app-web",
 					description:
 						"API for a website that I created to manage passengers during a skydiving jump, equipment control, and more.",
 				},
@@ -805,7 +828,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "manifest - app - api",
+					name: "manifest-app-api",
 					description:
 						"API for a website that I created to manage passengers during a skydiving jump, equipment control, and more.",
 				},
@@ -815,7 +838,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "menu - porn - crawler - api",
+					name: "menu-porn-crawler-api",
 					description:
 						"API for a website to index adult videos from all websites.",
 				},
@@ -825,7 +848,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "altimetro - br",
+					name: "altimetro-br",
 					description:
 						"The code for an altimeter that I created to collect data during a parachute jump.",
 				},
@@ -844,7 +867,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "queue - code",
+					name: "queue-code",
 					description:
 						"A backend that stores the code retrieved from the kiosk when the customer visits a branch.",
 				},
@@ -858,21 +881,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "queue - code",
-					description:
-						"A backend that stores the code obtained from a totem when a customer visits a branch.",
-				},
-				details: "",
-				date: { year: 2018, month: 11 },
-				tags: {
-					company: ["everis", "santander"],
-					category: ["work"],
-					technology: ["typescript", "node", "express", "jest", "jenkins"],
-				},
-			},
-			{
-				summary: {
-					name: "serasa - consumidor",
+					name: "serasa-consumidor",
 					description:
 						"The project for the Serasa Consumidor website where customers can log in and check their credit score.",
 				},
@@ -926,7 +935,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "angular - cli",
+					name: "angular-cli",
 					description:
 						"Contribution to the documentation, including additional details to enhance understanding.",
 				},
@@ -939,7 +948,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "fake - api - web",
+					name: "fake-api-web",
 					description:
 						"An application that provided a way to mock APIs based on contracts, generating fake or random data.",
 				},
@@ -949,7 +958,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "beer - js - sp",
+					name: "beer-js-sp",
 					description:
 						"An event that takes place worldwide that I attempted to organize in Brazil.",
 				},
@@ -968,7 +977,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "fake - api",
+					name: "fake-api",
 					description:
 						"A backend for Fake - Api, an application that provided a way to mock APIs based on contracts.",
 				},
@@ -978,12 +987,12 @@ export default {
 			},
 			{
 				summary: {
-					name: "sync - project - extensions",
+					name: "sync-project-extensions",
 					description:
 						"An extension for VS Code that acts as a manager for the required extensions for a specific project.",
 				},
 				details: "",
-				date: { year: 2018, month: 1 },
+				date: { year: 2018, month: 4 },
 				tags: { category: ["study"], technology: ["typescript", "node"] },
 			},
 			{
@@ -998,13 +1007,27 @@ export default {
 			},
 			{
 				summary: {
-					name: "dev - dark - theme",
+					name: "dev-dark-theme",
 					description:
 						"A dark - themed template for the Hexo blog creation tool.",
 				},
 				details: "",
 				date: { year: 2017, month: 12 },
 				tags: { category: ["study"], technology: ["node", "html"] },
+			},
+			{
+				summary: {
+					name: "CLOUDClass",
+					description:
+						"A system that checked the synchronization status of the ERP data with the backup server.",
+				},
+				details: "",
+				date: { year: 2017, month: 2 },
+				tags: {
+					company: ["softclass"],
+					category: ["work"],
+					technology: ["c#"],
+				},
 			},
 			{
 				summary: {
@@ -1036,7 +1059,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "meappisa - api",
+					name: "meappisa-api",
 					description:
 						"A backend for the MeAppisa app to notify when your projects need to update their dependencies.",
 				},
@@ -1046,7 +1069,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "meappisa - app",
+					name: "meappisa-app",
 					description:
 						"An application to notify when a project needs to update its dependencies.",
 				},
@@ -1059,7 +1082,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "dispute - click - frontend",
+					name: "dispute-click-frontend",
 					description:
 						"A web application frontend for discount coupon competitions.",
 				},
@@ -1073,7 +1096,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "dispute - click - backend",
+					name: "dispute-click-backend",
 					description:
 						"A web application backend for discount coupon competitions.",
 				},
@@ -1142,7 +1165,7 @@ export default {
 			},
 			{
 				summary: {
-					name: "gym - door",
+					name: "gym-door",
 					description:
 						"An application that I created as a freelancer to control access to a gym in my neighborhood.It printed a card on a specific printer and released the turnstile or not, via barcode on the printed card.",
 				},
